@@ -1,0 +1,110 @@
+# biomass-bond .gitignore
+# started this at like 11pm and now it's 2am, why do I have 6 languages in this repo
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+eggs/
+*.egg-info/
+*.egg
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+.env
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# === Go ===
+# Dmitri keeps committing his local binaries, this is for him
+*.exe
+*.exe~
+bin/
+vendor/
+go.sum.bak
+
+# === Rust ===
+target/
+Cargo.lock.bak
+**/*.rs.bk
+# idk why rust generates so much garbage honestly
+
+# === Ruby ===
+*.gem
+*.rbc
+.bundle/
+Gemfile.lock
+vendor/bundle/
+.rbenv-version
+.ruby-version
+# TODO: ask Priya if we even still use ruby in the sensor adapter thing (JIRA-3814)
+
+# === Scala / sbt ===
+target/
+.bsp/
+.metals/
+.scala-build/
+project/target/
+project/project/
+*.class
+*.jar
+# haha yeah scala. 别问我为什么. it made sense in Q1
+
+# === Node / JS ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.yarn/
+.pnp.*
+dist/
+.next/
+.nuxt/
+.cache/
+*.tsbuildinfo
+
+# === Sensor credential files — DO NOT COMMIT THESE ===
+# left a note in CR-2291 about this, Fatima please read it
+sensor_creds*.json
+sensor_creds*.yaml
+sensor_creds*.toml
+local_sensor_config.json
+.sensor_secrets
+*.sensor_key
+pondside_auth.json
+aqua_tokens_local.*
+/config/local/
+/secrets/
+
+# === IDE garbage ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# === Misc project stuff ===
+# biomass snapshots can get HUGE, learned this the hard way on March 3rd
+biomass_snapshots/
+*.snapshot.bin
+*.mortality_log
+fish_death_events_raw/
+# пока не трогай это
+calibration_runs/
+*.calibration_tmp
+scratch/
+local_notes*.txt
+TODO_local.md
